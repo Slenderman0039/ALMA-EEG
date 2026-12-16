@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="it" data-theme="dark" data-mode="pro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>ALMA-EEG</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="sprite" aria-hidden="true"></div>
+<a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
+
+<!-- ============ AVVIO: nessuna parte dell'app finché la piattaforma non è pronta ============ -->
+<div id="splash" class="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-inner">
+    <img class="lockup lockup-dark" src="/assets/brand/alma-eeg-lockup-dark.png" alt="ALMA | EEG" width="380" height="99">
+    <img class="lockup lockup-light" src="/assets/brand/alma-eeg-lockup-light.png" alt="ALMA | EEG" width="380" height="99">
+    <h1 id="splash-title" class="sr-only">ALMA-EEG</h1>
+    <ol class="splash-steps" id="splash-steps" aria-label="Fasi di avvio"></ol>
+    <div class="splash-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="splash-bar" aria-labelledby="splash-stage"><span id="splash-fill"></span></div>
+    <div class="splash-meta"><span id="splash-stage" aria-live="polite"></span><span class="mono" id="splash-pct">0%</span></div>
+    <div class="splash-error" id="splash-error" role="alert" hidden>
+      <svg class="ic"><use href="#i-triangle-alert"/></svg>
+      <div><b data-i18n="startError">Avvio non riuscito</b><p id="splash-error-text"></p></div>
+    </div>
+    <p class="splash-note" data-i18n="disclaimerShort">Strumento di ricerca · non è un dispositivo medico</p>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="side" aria-label="Navigazione" data-i18n-aria="navLabel">
+    <div class="side-brand">
+      <img class="lockup lockup-dark" src="/assets/brand/alma-eeg-lockup-dark.png" alt="ALMA | EEG" width="168" height="44">
+      <img class="lockup lockup-light" src="/assets/brand/alma-eeg-lockup-light.png" alt="ALMA | EEG" width="168" height="44">
+    </div>
+    <ul class="nav" role="list">
+      <li><button class="nav-btn" data-nav="new" aria-current="page"><svg class="ic"><use href="#i-upload"/></svg><span data-i18n="navNew">Nuova analisi</span></button></li>
+      <li><button class="nav-btn" data-nav="results" disabled><svg class="ic"><use href="#i-activity"/></svg><span data-i18n="navResults">Risultati</span></button></li>
+      <li><button class="nav-btn" data-nav="settings"><svg class="ic"><use href="#i-gauge"/></svg><span data-i18n="navSettings">Impostazioni</span></button></li>
+      <li><button class="nav-btn" data-nav="credits"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="navCredits">Crediti</span></button></li>
+    </ul>
+    <div class="side-foot">
+      <div class="status-pill" id="status" role="status" aria-live="polite"><span class="dot"></span><span class="status-text"></span></div>
+      <p class="side-note"><svg class="ic"><use href="#i-shield-check"/></svg><span data-i18n="disclaimerShort">Strumento di ricerca · non è un dispositivo medico</span></p>
+    </div>
+  </nav>
+
+<main id="main" tabindex="-1">
+
+
+  <!-- ============ NUOVA ANALISI ============ -->
+  <section id="view-new" class="view" aria-labelledby="h-new">
+    <div class="home">
+      <img class="lockup lockup-dark home-logo" src="/assets/brand/alma-eeg-lockup-dark.png" alt="ALMA | EEG" width="300" height="78">
+      <img class="lockup lockup-light home-logo" src="/assets/brand/alma-eeg-lockup-light.png" alt="ALMA | EEG" width="300" height="78">
+      <h1 id="h-new" data-i18n="homeTitle">Analizza un tracciato EEG</h1>
+      <p class="lead" data-i18n="homeLead">Carica un file EDF, un PDF, un'immagine o la foto dello schermo: ALMA-EEG esegue sempre l'analisi completa e prepara il referto.</p>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-hint">
+        <span class="drop-icon"><svg class="ic ic-xl"><use href="#i-upload"/></svg></span>
+        <div class="drop-title" data-i18n="dropTitle">Trascina qui i file</div>
+        <div class="drop-hint" id="drop-hint" data-i18n="dropHint">JPG, PNG, PDF oppure EDF/BDF · max 2 file (immagine + segnale)</div>
+        <button class="btn btn-primary btn-lg" id="btn-browse" type="button"><svg class="ic"><use href="#i-file-image"/></svg><span data-i18n="browse">Scegli file</span></button>
+        <input type="file" id="file-input" multiple accept=".png,.jpg,.jpeg,.heic,.heif,.webp,.bmp,.tif,.tiff,.pdf,.edf,.bdf" hidden>
+      </div>
+      <div class="dur" role="radiogroup" aria-labelledby="dur-label" id="dur">
+        <span id="dur-label" data-i18n="durLabel">Per immagini e foto, secondi mostrati:</span>
+        <button role="radio" class="dur-btn" data-sec="4" aria-checked="false">4 s</button>
+        <button role="radio" class="dur-btn" data-sec="10" aria-checked="true">10 s</button>
+        <button role="radio" class="dur-btn" data-sec="20" aria-checked="false">20 s</button>
+        <button role="radio" class="dur-btn" data-sec="30" aria-checked="false">30 s</button>
+      </div>
+      <div class="processing" id="processing" hidden>
+        <canvas id="wave-canvas" aria-hidden="true"></canvas>
+        <div class="proc-head">
+          <div class="proc-pct" aria-hidden="true"><span id="proc-pct">0</span><small>%</small></div>
+          <div class="proc-text"><p class="proc-stage" id="stage" aria-live="polite"></p><p class="proc-eta" id="eta"></p></div>
+        </div>
+        <ol class="proc-steps" id="proc-steps" aria-label="Strumenti"></ol>
+        <div class="proc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar" aria-labelledby="stage"><span id="bar-fill"></span></div>
+        <button class="btn btn-ghost" id="btn-cancel" type="button"><svg class="ic"><use href="#i-x"/></svg><span data-i18n="cancel">Annulla</span></button>
+      </div>
+      <ul class="chips" id="file-chips" aria-label="File caricati"></ul>
+      <ul class="home-tools" aria-label="Cosa analizza">
+        <li><svg class="ic"><use href="#i-zap"/></svg><span data-i18n="t_ied">Punte epilettiformi</span></li>
+        <li><svg class="ic"><use href="#i-map-pin"/></svg><span data-i18n="t_loc">Sede delle punte</span></li>
+        <li><svg class="ic"><use href="#i-waves"/></svg><span data-i18n="t_sz">Crisi in corso</span></li>
+        <li><svg class="ic"><use href="#i-brain"/></svg><span data-i18n="t_abn">Normale o patologico</span></li>
+        <li><svg class="ic"><use href="#i-heart-pulse"/></svg><span data-i18n="t_iiic">Pattern di terapia intensiva</span></li>
+      </ul>
+      <p class="home-privacy"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="privacyShort">Tutto resta su questo computer: nessun file viene inviato in rete.</span></p>
+    </div>
+
+    <!-- regolazioni: compaiono solo se servono (immagine ruotata, pagina PDF da scegliere, analisi non riuscita) -->
+    <div class="adjust" id="adjust" hidden>
+      <div class="col">
+        <div class="card" id="img-panel" hidden>
+          <div class="card-head">
+            <h2 data-i18n="imgPanel">Immagine</h2>
+            <div class="quality" id="quality"></div>
+          </div>
+          <div class="pdf-pages" id="pdf-pages" hidden></div>
+          <div class="inline-warn" id="rot-warn" hidden role="alert"><svg class="ic"><use href="#i-triangle-alert"/></svg><span data-i18n="rotWarn">Le tracce sembrano verticali: ruota l'immagine finché sono orizzontali, con le etichette dei canali a sinistra.</span></div>
+          <div class="crop-wrap" id="crop-wrap">
+            <img id="img-preview" alt="" draggable="false">
+            <div class="crop-box" id="crop-box" tabindex="0" aria-label="Area del tracciato da analizzare">
+              <span class="h nw"></span><span class="h ne"></span><span class="h sw"></span><span class="h se"></span>
+            </div>
+          </div>
+          <div class="crop-tools">
+            <p class="hint"><svg class="ic"><use href="#i-crop"/></svg><span data-i18n="cropHint">Riquadra solo le tracce del tracciato, escludendo bordi e intestazioni.</span></p>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" id="btn-rot-l" type="button" data-i18n-aria="rotL" aria-label="Ruota a sinistra"><svg class="ic"><use href="#i-rotate-ccw"/></svg></button>
+              <button class="btn btn-ghost btn-sm" id="btn-rot-r" type="button" data-i18n-aria="rotR" aria-label="Ruota a destra"><svg class="ic"><use href="#i-rotate-cw"/></svg></button>
+              <button class="btn btn-ghost btn-sm" id="btn-crop-reset" type="button"><svg class="ic"><use href="#i-crop"/></svg><span data-i18n="cropReset">Tutta l'immagine</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="seconds" data-i18n="secondsLabel">Secondi mostrati nell'immagine</label>
+            <div class="field-row">
+              <input type="number" id="seconds" min="1" max="60" step="1" value="10" inputmode="numeric">
+              <span class="unit">s</span>
+            </div>
+            <p class="help" data-i18n="secondsHelp">Di solito una pagina EEG mostra 10 secondi. Le punte si valutano su tratti di 4 s, le crisi su 10 s.</p>
+          </div>
+        </div>
+
+        <div class="card" id="edf-panel" hidden>
+          <div class="card-head"><h2 data-i18n="edfPanel">Segnale EEG</h2><span class="badge badge-ok" id="edf-badge"></span></div>
+          <dl class="kv" id="edf-info"></dl>
+          <canvas class="mini-trace" id="edf-mini" height="180" aria-label="Anteprima del tracciato"></canvas>
+          <label class="check" hidden><input type="checkbox" id="use-signal" checked><span data-i18n="useSignal">Usa anche i modelli sul segnale: punte, crisi, normale/patologico, terapia intensiva (più accurati)</span></label>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h2 data-i18n="adjustTitle">Controlla e avvia</h2>
+          <p class="small" data-i18n="adjustLead">Sistema l'immagine se serve, poi avvia l'analisi completa.</p>
+          <div class="tool-list" id="tool-list" hidden></div>
+          <div class="cta">
+            <button class="btn btn-primary btn-lg" id="btn-analyze" type="button" disabled><svg class="ic"><use href="#i-sparkles"/></svg><span data-i18n="analyze">Avvia analisi</span></button>
+            <p class="hint" id="analyze-hint" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RISULTATI ============ -->
+  <section id="view-results" class="view" hidden aria-labelledby="h-res">
+    <div class="res-head">
+      <button class="back-btn" id="btn-back" type="button" aria-label="Torna al caricamento" data-i18n-aria="backToUpload"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+      <h1 id="h-res" data-i18n="results">Risultati</h1>
+      <div class="tabs" id="input-tabs" role="tablist" hidden></div>
+      <div class="res-actions">
+        <div class="seg seg-compact" role="radiogroup" aria-label="Modalità" data-i18n-aria="modeLabel">
+          <button role="radio" class="seg-btn" data-mode="pro" aria-checked="true"><svg class="ic"><use href="#i-gauge"/></svg><span data-i18n="modePro">Professionale</span></button>
+          <button role="radio" class="seg-btn" data-mode="simple" aria-checked="false"><svg class="ic"><use href="#i-heart-pulse"/></svg><span data-i18n="modeSimple">Semplice</span></button>
+        </div>
+        <button class="btn btn-secondary" id="btn-pdf" type="button"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="exportPdf">Esporta PDF</span></button>
+        <button class="btn btn-ghost" id="btn-new" type="button"><svg class="ic"><use href="#i-refresh-ccw"/></svg><span data-i18n="newAnalysis">Nuova analisi</span></button>
+      </div>
+    </div>
+
+    <!-- Semplice -->
+    <div class="simple-only" id="simple-view"></div>
+
+    <!-- Professionale -->
+    <div class="pro-only">
+      <div class="banner" id="banner"></div>
+      <div class="grid-res">
+        <div class="card viewer-card">
+          <div class="card-head">
+            <h2 data-i18n="viewer">Tracciato</h2>
+            <div class="tabs tabs-sm" id="viewer-tabs" role="tablist"></div>
+          </div>
+          <div id="viewer"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="col">
+          <div id="tool-cards"></div>
+          <div class="card" id="events-card" hidden>
+            <h2 data-i18n="events">Episodi</h2>
+            <div class="table-wrap"><table class="table" id="events-table"></table></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="report">Referto</h2>
+              <button class="btn btn-ghost btn-sm" id="btn-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copy">Copia</span></button>
+            </div>
+            <label class="sr-only" for="report-text" data-i18n="reportEdit">Testo del referto (modificabile)</label>
+            <textarea id="report-text" rows="14" spellcheck="true"></textarea>
+            <p class="help" data-i18n="reportHelp">Puoi modificare il testo: il PDF esportato userà la tua versione, con i dati del modello in coda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPOSTAZIONI ============ -->
+  <section id="view-settings" class="view" hidden aria-labelledby="h-set">
+    <div class="page-head"><h1 id="h-set" data-i18n="navSettings">Impostazioni</h1></div>
+    <div class="grid-2">
+      <div class="card stack-lg">
+        <div class="field">
+          <span class="field-label" data-i18n="modeLabel">Modalità</span>
+          <div class="seg" role="radiogroup" aria-label="Modalità" data-i18n-aria="modeLabel">
+            <button role="radio" class="seg-btn" data-mode="pro" aria-checked="true"><svg class="ic"><use href="#i-gauge"/></svg><span data-i18n="modePro">Professionale</span></button>
+            <button role="radio" class="seg-btn" data-mode="simple" aria-checked="false"><svg class="ic"><use href="#i-heart-pulse"/></svg><span data-i18n="modeSimple">Semplice</span></button>
+          </div>
+          <p class="help" data-i18n="modeHelp">Professionale: tracciato, probabilità per strumento e referto modificabile. Semplice: semaforo e spiegazioni in parole semplici.</p>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="langLabel">Lingua</span>
+          <div class="seg" role="radiogroup" aria-label="Lingua / Language">
+            <button role="radio" class="lang-btn" data-lang="it" aria-checked="true">Italiano</button>
+            <button role="radio" class="lang-btn" data-lang="en" aria-checked="false">English</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="themeLabel">Tema</span>
+          <div class="seg" role="radiogroup" aria-label="Tema">
+            <button role="radio" class="theme-btn" data-theme-set="light" aria-checked="false"><svg class="ic"><use href="#i-sun"/></svg><span data-i18n="themeLight">Chiaro</span></button>
+            <button role="radio" class="theme-btn" data-theme-set="dark" aria-checked="true"><svg class="ic"><use href="#i-moon"/></svg><span data-i18n="themeDark">Scuro</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="stack-lg">
+        <div class="card">
+          <h2 data-i18n="engineTitle">Motore</h2>
+          <div class="field">
+            <span class="field-label" data-i18n="idleLabel">Libera la GPU dopo</span>
+            <div class="seg" role="radiogroup" aria-label="Libera la GPU dopo" data-i18n-aria="idleLabel">
+              <button role="radio" class="idle-btn" data-min="5" aria-checked="false">5 min</button>
+              <button role="radio" class="idle-btn" data-min="10" aria-checked="true">10 min</button>
+              <button role="radio" class="idle-btn" data-min="30" aria-checked="false">30 min</button>
+              <button role="radio" class="idle-btn" data-min="0" aria-checked="false" data-i18n="idleNever">Mai</button>
+            </div>
+            <p class="help" data-i18n="idleHelp">Quando non analizzi nulla, il modello lascia la memoria della scheda video. Alla prossima analisi si ricarica da solo (circa 20 secondi).</p>
+          </div>
+          <dl class="kv" id="engine-info"></dl>
+          <label class="model-pick" id="model-pick" hidden><select id="model-select"></select><span class="badge badge-exp" id="model-exp" hidden></span></label>
+        </div>
+        <div class="card card-muted">
+          <h3 class="h-sm"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="privacyTitle">Privacy</span></h3>
+          <p class="small" data-i18n="privacyText">Tutto avviene su questo computer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDITI ============ -->
+  <section id="view-credits" class="view" hidden aria-labelledby="h-cred">
+    <div class="page-head"><h1 id="h-cred" data-i18n="navCredits">Crediti</h1></div>
+    <div class="card credits-hero">
+      <img class="lockup lockup-dark" src="/assets/brand/alma-eeg-lockup-dark.png" alt="ALMA | EEG" width="260" height="68">
+      <img class="lockup lockup-light" src="/assets/brand/alma-eeg-lockup-light.png" alt="ALMA | EEG" width="260" height="68">
+      <dl class="kv kv-wide">
+        <dt data-i18n="author">Autore</dt><dd>Alessandro Macaluso</dd>
+        <dt data-i18n="idea">Idea del modello</dt><dd>Asia Macaluso</dd>
+        <dt data-i18n="versionLabel">Versione</dt><dd id="cred-version">1.0.0</dd>
+        <dt data-i18n="licenseCode">Licenza del codice</dt><dd>Apache License 2.0</dd>
+        <dt data-i18n="licenseWeights">Licenza dei pesi</dt><dd>CC BY-NC 4.0 <span class="muted small" data-i18n="ncNote">(uso non commerciale)</span></dd>
+      </dl>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="baseModel">Modello base</h2>
+        <p>Qwen3-VL-4B-Instruct — Qwen Team, Alibaba Cloud · Apache License 2.0</p>
+        <h2 class="mt" data-i18n="trainData">Dati di addestramento</h2>
+        <ul class="credits">
+          <li>vEpiSet — CC BY 4.0</li><li>NMT Scalp EEG — CC BY 4.0</li><li>NMT-Events — CC BY 4.0</li>
+          <li>CHB-MIT (PhysioNet) — ODC-BY 1.0</li><li>Siena Scalp EEG (PhysioNet) — CC BY 4.0</li>
+          <li>HMS Harmful Brain Activity — CC BY-NC 4.0</li>
+        </ul>
+        <h2 class="mt" data-i18n="evalData">Dati di valutazione esterna</h2>
+        <ul class="credits"><li>Kural et al. 2020 (Dryad) — CC0</li><li>EEG pediatrici (Mendeley Data) — CC BY 4.0</li><li>Atlante EEG AES — CC BY-NC-SA 4.0</li></ul>
+        <p class="small muted mt" data-i18n="noData">Nessun dato di pazienti è distribuito con l'app.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="thirdParty">Software e risorse di terze parti</h2>
+        <ul class="credits">
+          <li>PyTorch — BSD-3-Clause</li><li>Hugging Face Transformers, PEFT — Apache 2.0</li><li>MNE-Python — BSD-3-Clause</li>
+          <li>FastAPI, Uvicorn — MIT / BSD</li><li>pywebview — BSD-3-Clause</li><li>Figtree — SIL OFL 1.1</li>
+          <li>Lucide icons — ISC</li><li>DejaVu Sans — Bitstream Vera / pubblico dominio</li>
+        </ul>
+        <div class="notice-box mt"><svg class="ic"><use href="#i-shield-check"/></svg><p data-i18n="disclaimer"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

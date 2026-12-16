@@ -1,0 +1,181 @@
+{
+ "version": "alma-eeg-1.0",
+ "source": "9 fold per paziente su vEpiSet (out-of-fold)",
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "ied": {
+  "threshold": 0.5622,
+  "threshold_rule": "val-median | 9 fold",
+  "band": [
+   0.5583,
+   0.8122
+  ],
+  "n": 25384,
+  "prevalence": 0.099,
+  "auroc": 0.8969,
+  "sensitivity": 0.7589,
+  "specificity": 0.9068,
+  "balanced_accuracy": 0.8329,
+  "uncertain_rate": 0.0746,
+  "accuracy_outside_band": 0.9454
+ },
+ "ied_fused": {
+  "threshold": 0.3595,
+  "threshold_rule": "val-median | 9 fold; segnale = rete nostra sig_own_e40 (Dryad esterno AUROC 0.915)",
+  "band": [
+   0.3594,
+   0.4747
+  ],
+  "n": 25384,
+  "prevalence": 0.099,
+  "auroc": 0.936,
+  "sensitivity": 0.8206,
+  "specificity": 0.9194,
+  "balanced_accuracy": 0.87,
+  "uncertain_rate": 0.0479,
+  "accuracy_outside_band": 0.9479
+ },
+ "sz": {
+  "threshold": 0.5,
+  "threshold_rule": "0.5 (validation non rappresentativa)",
+  "band": [
+   0.3208,
+   0.5
+  ],
+  "n": 7200,
+  "prevalence": 0.24,
+  "auroc": 0.9026,
+  "sensitivity": 0.7014,
+  "specificity": 0.9209,
+  "balanced_accuracy": 0.8111,
+  "uncertain_rate": 0.1338,
+  "accuracy_outside_band": 0.8945
+ },
+ "abn": {
+  "threshold": 0.4378,
+  "threshold_rule": "val-median",
+  "band": [
+   0.1878,
+   0.5
+  ],
+  "n": 7200,
+  "prevalence": 0.4688,
+  "auroc": 0.7296,
+  "sensitivity": 0.6228,
+  "specificity": 0.7095,
+  "balanced_accuracy": 0.6662,
+  "uncertain_rate": 0.6693,
+  "accuracy_outside_band": 0.7115
+ },
+ "loc": {
+  "n": 2514,
+  "balanced_accuracy": 0.598,
+  "recall_per_class": [
+   0.7686,
+   0.6857,
+   0.459,
+   0.4676,
+   0.6091
+  ]
+ },
+ "iiic": {
+  "n": 7200,
+  "balanced_accuracy": 0.3491,
+  "recall_per_class": [
+   0.2147,
+   0.1058,
+   0.6064,
+   0.0056,
+   0.7119,
+   0.4502
+  ]
+ },
+ "experimental": [
+  "abn",
+  "iiic"
+ ],
+ "ied_photo": {
+  "threshold": 0.585,
+  "threshold_rule": "max-BA su foto vere; metriche con validazione per pagina",
+  "band": [
+   0.19,
+   0.675
+  ],
+  "n": 124,
+  "n_pages": 65,
+  "prevalence": 0.694,
+  "auroc": 0.8098,
+  "sensitivity": 0.6047,
+  "specificity": 0.9474,
+  "balanced_accuracy": 0.776,
+  "uncertain_rate": 0.4839,
+  "accuracy_outside_band": 0.9219,
+  "source": "foto vere del monitor"
+ },
+ "abn_rec": {
+  "threshold": 0.19,
+  "threshold_rule": "val-BA (registrazioni di validazione), misure+CNN",
+  "band": [
+   0.188,
+   0.3865
+  ],
+  "n": 185,
+  "prevalence": 0.4865,
+  "auroc": 0.9146,
+  "sensitivity": 0.7222,
+  "specificity": 0.9263,
+  "balanced_accuracy": 0.8243,
+  "uncertain_rate": 0.1514,
+  "accuracy_outside_band": 0.828
+ },
+ "iiic_sig": {
+  "n": 1656,
+  "balanced_accuracy": 0.6208,
+  "recall_per_class": [
+   0.6316,
+   0.6071,
+   0.7593,
+   0.1837,
+   0.6649,
+   0.8782
+  ],
+  "balanced_accuracy_10votes": 0.6742
+ },
+ "loc_fused": {
+  "n": 2514,
+  "balanced_accuracy": 0.6529,
+  "recall_per_class": [
+   0.6485,
+   0.8514,
+   0.3798,
+   0.7146,
+   0.6702
+  ],
+  "rule": "OOF 9 fold per paziente, fusione 50/50 modello immagini + misure topografiche"
+ },
+ "sz_fused": {
+  "threshold": 0.5,
+  "threshold_rule": "0.5 neutra (validazione 2 pazienti non rappresentativa: soglia val 0.77), fusione 50/50 modello immagini + CNN sz2",
+  "band": [
+   0.25,
+   0.5654
+  ],
+  "n": 800,
+  "prevalence": 0.24,
+  "auroc": 0.9434,
+  "sensitivity": 0.6823,
+  "specificity": 0.9556,
+  "balanced_accuracy": 0.8189,
+  "uncertain_rate": 0.2838,
+  "accuracy_outside_band": 0.9668
+ }
+}

@@ -1,0 +1,51 @@
+[project]
+name = "alma-eeg"
+version = "1.0.0"
+description = "ALMA-EEG: research model for routine scalp-EEG review (not a medical device)"
+authors = [{ name = "Alessandro Macaluso" }]
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.14.1",
+  "torchvision==0.29.1",
+  "transformers==5.27.1",
+  "peft==0.22.0",
+  "accelerate==1.16.0",
+  "bitsandbytes==0.51.0",
+  "safetensors==0.8.0",
+  "huggingface-hub==2.7.0",
+  "numpy==2.5.4",
+  "scipy==1.18.1",
+  "pandas==3.1.2",
+  "scikit-learn==1.10.0",
+  "mne==1.13.2",
+  "edfio==0.4.18",
+  "pillow==13.0.0",
+  "pillow-heif==1.9.0",
+  "opencv-python-headless==5.1.0.95",
+  "pymupdf==2.2",
+  "reportlab==5.1.3",
+  "fastapi==0.168.1",
+  "starlette==1.10.0",
+  "uvicorn==0.57.0",
+  "python-multipart==0.0.34",
+  "pywebview==6.2.1",
+  # versioni minime senza CVE note (trivy, 2026-12-16)
+  "filelock>=4.3.0",
+  "setuptools>=84.1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyarrow==26.0.1"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

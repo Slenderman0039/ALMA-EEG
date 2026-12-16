@@ -1,0 +1,20 @@
+{
+ "_info": "Registro dei modelli: ALMA-EEG ha un solo modello.",
+ "models": [
+  {
+   "id": "alma-eeg",
+   "label": {
+    "it": "ALMA-EEG",
+    "en": "ALMA-EEG"
+   },
+   "milestone": "1.0",
+   "status": "stable",
+   "thresholds": "thresholds.json",
+   "note": {
+    "it": "Soglie dai 9 fold per paziente su vEpiSet.",
+    "en": "Thresholds from 9 patient-wise folds on vEpiSet."
+   },
+   "hf_subdir": "adapters/alma-eeg"
+  }
+ ]
+}
