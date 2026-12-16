@@ -50,6 +50,16 @@ Full bibliographic citations of every dataset and paper are listed in the model 
 - Python dependencies are installed from their original sources at install time (PyPI, PyTorch index) under their own
   licenses; the exact versions are pinned in `app/uv.lock`.
 
+## Models used during development only (not distributed)
+
+- **EEG-DINO** — X. Wang, X. Liu, X. Liu, Q. Si, Z. Xu, Y. Li, X. Zhen. *EEG-DINO: Learning EEG Foundation Models via
+  Hierarchical Self-Distillation.* MICCAI 2025, LNCS 15960, pp. 196–205, doi:10.1007/978-3-032-04927-8_19. Weights:
+  huggingface.co/eegdino/EEG-DINO. A development spike detector fine-tuned from EEG-DINO provided soft targets
+  (knowledge distillation, weight 0.3) when training the development image model from which the released image adapter
+  derives. No EEG-DINO weights are distributed with ALMA-EEG.
+- **EEG-IED-Detection** (SenuaLab, MIT License) — model-definition code used during development to build the EEG-DINO
+  based detector. Not distributed.
+
 ## Comparison with published work
 
 Reference results quoted for comparison: Zhou et al., "Recasting Vision-Language Models as EEG Foundation Models for
