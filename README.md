@@ -10,7 +10,7 @@ the reliability measured on patients never seen in training.
 > others) and must not be used to diagnose, treat or rule out any condition. Results have no medical or legal value, may be wrong and must
 > not be used for clinical decisions.
 
-**Author:** Alessandro Macaluso
+**Author:** Alessandro Macaluso · **Preprint:** [doi:10.5281/zenodo.25804078](https://doi.org/10.5281/zenodo.25804078)
 
 - Model weights and model card: **[huggingface.co/alessandromacaluso/ALMA-EEG](https://huggingface.co/alessandromacaluso/ALMA-EEG)**
 - Install and run it with the desktop launcher: **[ALMA Hub](https://github.com/Slenderman0039/ALMA/releases)**
@@ -56,7 +56,7 @@ model card explains the difference. Full results, known sources of optimism, and
 <p align="center"><img src="docs/benchmarks/benchmark_recall.png" alt="Recall by discharge type, critical-care pattern and location" width="860"></p>
 <p align="center"><img src="docs/benchmarks/benchmark_folds.png" alt="AUROC and AUPRC of each cross-validation fold" width="760"></p>
 
-Methods, tables and limits: [preprint (PDF)](docs/ALMA-EEG_preprint.pdf) and [model card](https://huggingface.co/alessandromacaluso/ALMA-EEG).
+Methods, tables and limits: [preprint (PDF)](docs/ALMA-EEG_preprint.pdf), [doi:10.5281/zenodo.25804078](https://doi.org/10.5281/zenodo.25804078), and [model card](https://huggingface.co/alessandromacaluso/ALMA-EEG).
 
 ## Why ALMA-EEG
 
@@ -132,6 +132,20 @@ files are loaded only if their fingerprint matches the published one; PyTorch we
 `weights_only=True`. Dependencies are pinned to exact versions. Trivy, on
 2026-12-30, reports one known issue of medium severity, in the image library pillow 13.0.0 (CVE-2026-137940, denial of service in
 `ImageMath`). No fixed version exists yet; ALMA-EEG does not use that function.
+
+## How to cite
+
+```bibtex
+@misc{macaluso2026almaeeg,
+  author    = {Macaluso, Alessandro},
+  title     = {ALMA-EEG: a LoRA-adapted vision-language model fused with signal detectors for interictal epileptiform discharge detection in routine scalp EEG},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25804078},
+  url       = {https://doi.org/10.5281/zenodo.25804078}
+}
+```
 
 ## Credits and licenses
 
