@@ -97,15 +97,15 @@ discharges. This is a direction of work, not a promise of results.
 
 | | |
 |---|---|
-| Operating system | Windows 10/11, 64-bit |
-| Graphics card | NVIDIA with 6 GB of memory or more recommended. Without one it runs on the processor, more slowly: a page takes a few minutes, a long EDF file can take hours |
+| Operating system | Windows 10/11, 64-bit, or macOS 14 or later on Apple silicon (tested on macOS 26.6 with an M1) |
+| Graphics card | On Windows, NVIDIA with 6 GB of memory or more recommended. Without one it runs on the processor, more slowly: a page takes a few minutes, a long EDF file can take hours |
 | Memory | 16 GB |
 | Free disk space | 18 GB |
 | Download | about 10.5 GB of model files at first install, plus the Python packages; then it works offline |
 | Software | none: ALMA Hub installs everything that is needed |
 
 **With or without a graphics card.** The application adapts to the computer. It was run on a Windows PC with an NVIDIA RTX 2070 SUPER (8 GB) and,
-on the processor alone, on the same PC and on a MacBook Pro M1 with 16 GB of memory. ALMA Hub, the installer, is for Windows only for now.
+on the processor alone, on the same PC and on a MacBook Pro M1 with 16 GB of memory. ALMA Hub is available for Windows and for Macs with Apple silicon; on a Mac the installed application uses the graphics processor of the Apple chip.
 
 ## Download and use
 
