@@ -26,6 +26,10 @@ others). It must not be used to diagnose, treat or rule out any condition. Resul
   spectrogram branch of the critical-care tool. The released file contains the weights after our training. ImageNet
   itself is not used or redistributed.
 
+- **ResNet-18, ImageNet weights** (`IMAGENET1K_V1`, torchvision, BSD 3-Clause; K. He, X. Zhang, S. Ren, J. Sun, *Deep Residual Learning for
+  Image Recognition*, CVPR 2016, arXiv:1512.03385) — starting point of the network that finds the traces in a page or a photo. The released
+  file contains the weights after our training. ImageNet itself is not used or redistributed.
+
 - **LaBraM at Scale, Quark-L** — J.-Y. Pan et al., *LaBraM at Scale: Scaling Data and Models for EEG Pretraining*,
   arXiv:2611.03165. MIT License, Copyright (c) 2026 LaBraM at Scale contributors (`LICENSE-LaBraM.txt`). Starting point of
   one of the two spike detectors on the signal. According to its authors, the encoder was pretrained mainly on the Temple University
@@ -43,6 +47,7 @@ others). It must not be used to diagnose, treat or rule out any condition. Resul
 | Siena Scalp EEG Database (PhysioNet) | CC BY 4.0 | seizures |
 | CHSZ, EEG-Based Epileptic Seizure Detection Dataset (Zenodo, doi:10.5281/zenodo.19333249) | CC BY 4.0 | seizures in children |
 | EEG figures from open-access articles (PubMed Central) | CC BY | spike examples on real printed pages; every article is listed in `CREDITS_PMC.md` |
+| M. S. Islam, S. Macdonald, M. Khamis, J. Williamson, Images of on-screen content with and without moire patterns (Zenodo, doi:10.5281/zenodo.15353789) | CC BY 4.0 | moiré patterns, cropped and rescaled, in the simulated photos used to train the networks that read the traces |
 | HMS – Harmful Brain Activity Classification (Kaggle) | CC BY-NC 4.0; competition use and non-commercial and academic research | critical-care patterns |
 
 HMS labels: we thank the experts of the Critical Care EEG Monitoring Research Consortium (CCEMRC), who labelled the data, and the institutions listed in the acknowledgements of the competition.

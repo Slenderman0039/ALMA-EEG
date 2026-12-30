@@ -35,14 +35,21 @@ the reliability measured on patients never seen in training.
 
 | Tool | Question | Input used |
 |---|---|---|
-| Epileptiform discharges | Spikes / sharp waves present? | image model + signal detector (EDF) |
+| Epileptiform discharges | Spikes / sharp waves present? | image model + signal detector (EDF, or signal recovered from the image) |
 | Location *(experimental)* | Frontal, temporal, centro-parietal, occipital, generalized | topographic features of the signal (EDF); image model for pages and photos |
-| Ongoing seizure | Electrographic seizure in 10-s segments? | image model + signal model (EDF) |
+| Ongoing seizure | Electrographic seizure in 10-s segments? | image model + signal model (EDF, or signal recovered from the image) |
 | Normal / abnormal *(experimental)* | Whole-recording judgement | signal models (EDF) |
 | Critical-care patterns *(experimental)* | Seizure, LPD, GPD, LRDA, GRDA, other | signal models (EDF) |
 
-From an image or a photo only the image model is used. Seizure and normal/abnormal then need a page of at least 10
+From an image or a photo in the double-banana montage, version 1.3.0 also recovers the signal by following the traces, and uses it if an automatic check is passed; otherwise the image model works alone. Seizure and normal/abnormal then need a page of at least 10
 seconds, and critical-care patterns are not assessed.
+
+On 119 real photos of a monitor (12 patients, an easy group) this raised the AUROC from 0.949 to 0.980; on 550 video frames of 12 difficult patients from 0.838 to 0.884.
+
+**Correction to version 1.2.0.** The photo results published with 1.2.0 were wrong. The page number shown in each photo had been read
+automatically, and for 38 of 124 photos the wrong page was assigned, which gave 15 wrong labels. We identified the pages again by comparing every photo
+with all 100 pages. With the right labels the same image model has AUROC 0.948, not 0.821. Version 1.2.0 also had a software error: the overall
+verdict of a photo used the threshold of digital pages, so only 21% of photos with discharges were reported as "positive". Both are fixed in 1.3.0.
 
 Main result — spike detection on EDF files, patient-wise cross-validation on vEpiSet (7 of 9 folds, 61 patients): balanced accuracy
 0.862, AUROC 0.936, AUPRC 0.815 (image model fused with the signal detectors). Signal detectors alone on a dataset not used
@@ -90,8 +97,8 @@ datasets, open models and the work of many other people. It does not aim to repl
 ## Future work
 
 I plan to keep developing the model, with the main focus on computer vision: reading the EEG as an image, on a page, on a
-screen or in a photo. The first targets are the weak points already known, such as phone photos and centro-parietal
-discharges. This is a direction of work, not a promise of results.
+screen or in a photo. The first targets are the weak points already known, such as centro-parietal
+discharges and pages in other montages. This is a direction of work, not a promise of results.
 
 ## Requirements
 
